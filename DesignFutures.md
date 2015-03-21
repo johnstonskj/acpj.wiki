@@ -25,6 +25,7 @@ For scaling out it would be nice to be able to send messages over channels to ot
 
 Another issue is the ability to multiplex ports, specifically on read we'd like to read on a set of ports simultaneously, something like this:
 
+```java
     PortSet set = new PortSet(3);
     set.add(channelA.getReadPort());
     set.add(channelB.getReadPort());
@@ -34,6 +35,7 @@ Another issue is the ability to multiplex ports, specifically on read we'd like 
     if (portIndex == 0) {
         data = set.get(0).read();
     }
+```
 
 However this means somehow a single actor would have to be waiting on n-channels, noting that other actors may be waiting on those channels, potentially with their own overlapping port sets.
 
