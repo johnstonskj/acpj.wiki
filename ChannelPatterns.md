@@ -50,7 +50,7 @@ The notion of a channel filter is to create an actor that sits between two other
 
 The pattern revolves around two types, a class `ChannelFilter` which is a pre-built Actor that will do the reading and writing and takes an instance of the interface `ChannelOperation` which you provide to perform the actual filter operation. Again, the `ChannelFilter` is simple enough that if you need to do more you can, but in many cases all you need to do is to provide a class that implements `ChannelOperation`. 
 
-For a more complete example, see the [ChannelFilterExample](ChannelFilterExample wiki page).
+For a more complete example, see the [ChannelFilterExample wiki page](./ChannelFilterExample).
 
 ## Join Pool 
 
