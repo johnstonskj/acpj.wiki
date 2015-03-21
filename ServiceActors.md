@@ -1,6 +1,6 @@
 # Introduction
 
-The notion of a Service is really an Actor pattern (see ChannelPatterns), specifically it describes a kind of Actor which is typically a singleton (there's only one of them per system), runs for a long time and possibly for the lifetime of the system and finally it has a single request channel to perform work on behalf of other Actors. 
+The notion of a Service is really an Actor pattern (see [ChannelPatterns](./ChannelPatterns)), specifically it describes a kind of Actor which is typically a singleton (there's only one of them per system), runs for a long time and possibly for the lifetime of the system and finally it has a single request channel to perform work on behalf of other Actors. 
 
 # Implementing a Service
 
@@ -8,6 +8,7 @@ TBD
 
 ## The BasicService Class
 
+```java
     public abstract class BasicService<RT> implements Runnable {
         public BasicService() ...
         public String getChannelName() ...
@@ -28,9 +29,11 @@ TBD
 
         public void run() ...
     }
+```
 
 ## Example Service
 
+```java
     public class LogService extends BasicService<LogRecord> {
         
         public static final String CHANNEL_NAME = "com.googlecode.acpj.services.RequestChannel";
@@ -53,8 +56,8 @@ TBD
             return true;
         }
     }
-
+```
 # Provided Services
 
-* !LoggerService; basically a wrapper around the standard Java logging API, the request channel takes a standard `LogRecord` instance and allows Actors to offload the I/O required for logging to a single service.
-* !WatchdogService; 
+* LoggerService; basically a wrapper around the standard Java logging API, the request channel takes a standard `LogRecord` instance and allows Actors to offload the I/O required for logging to a single service.
+* WatchdogService; 
