@@ -1,11 +1,12 @@
 # Introduction
 
-This page describes the channel monitor interface and how it can be used to grab a snap-shot of the channels, ports and actors in a live system and format the output into some basic forms. The ChannelMonitor interface provides access to the set of channels in a system, and for each channel the set of read and write ports and for each port the owning actor. 
+This page describes the channel monitor interface and how it can be used to grab a snap-shot of the channels, ports and actors in a live system and format the output into some basic forms. The [ChannelMonitor](../blob/master/com.googlecode.acpj/src/com/googlecode/acpj/channels/ChannelMonitor.java) interface provides access to the set of channels in a system, and for each channel the set of read and write ports and for each port the owning actor. 
 
 ## Sample Code 
 
 The following, a test case from the suite, creates two channels and three application actors as well as starting up the log and watchdog services in the background.
 
+```java
     new LogService().start();
     new WatchdogService().start();
 		
@@ -27,13 +28,15 @@ The following, a test case from the suite, creates two channels and three applic
         "RandomNumberGenerator");
 
     ChannelMonitorOutput.writeDOT(ChannelFactory.getInstance().getChannelMonitor(), System.err);
+```
 
-The final line grabs the ChannelMonitor and outputs the data as a [http://www.graphviz.org/ Graphviz] DOT file that can be rendered into various image formats.
+The final line grabs the ChannelMonitor and outputs the data as a [Graphviz](http://www.graphviz.org/) DOT file that can be rendered into various image formats.
 
 ## Graphviz Output
 
 The `writeDOT` method will generate a complete `digraph` structure, and the the example above the generated file is shown below.
 
+```dot
     digraph channels {
       node [fontsize=10];
       node [shape="box" fillcolor="lightgray", style="filled" label="channel:/RandomNumbers/2"] channel_1;
@@ -56,12 +59,12 @@ The `writeDOT` method will generate a complete `digraph` structure, and the the 
       actor_3 -> channel_4 [style="solid"];
       channel_4 -> actor_2 [style="solid"];
     }
-
+```
 
 Once run through the `dot` command results in the following PNG image.
 
-http://acpj.googlecode.com/svn/trunk/com.googlecode.acpj/doc-resources/graph.png
+![](https://raw.githubusercontent.com/johnstonskj/acpj/master/com.googlecode.acpj/doc-resources/graph.png)
 
 ## RDF Output
 
-The ChannelMonitorOutput class also provides methods to write out the monitor data as an RDF graph.
+The [ChannelMonitorOutput](blob/master/com.googlecode.acpj/src/com/googlecode/acpj/channels/ChannelMonitorOutput.java) class also provides methods to write out the monitor data as an RDF graph.
