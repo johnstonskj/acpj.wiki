@@ -1,6 +1,6 @@
 # Introduction
 
-This page provides an introduction to the ACP/J API and it's intended usage, background on the ACP/J design and philosophy can be found on the ![home page](https://github.com/johnstonskj/acpj). 
+This page provides an introduction to the ACP/J API and it's intended usage, background on the ACP/J design and philosophy can be found on the [home page](https://github.com/johnstonskj/acpj). 
 
 ## Getting the library
 
